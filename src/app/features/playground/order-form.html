@@ -1,19 +1,19 @@
 <form class="checkout-form">
   <div class="form-field">
     <label for="first-name">First Name</label>
-    <input id="first-name" type="text" class="form-control" placeholder="E.g. Albert" />
+    <input [formField]="form.firstName" id="first-name" type="text" class="form-control" placeholder="E.g. Albert" />
   </div>
   <div class="form-field">
     <label for="last-name">Last Name</label>
-    <input id="last-name" type="text" class="form-control" placeholder="E.g. Einstein" />
+    <input [formField]="form.lastName" id="last-name" type="text" class="form-control" placeholder="E.g. Einstein" />
   </div>
   <div class="form-field">
     <label for="email">Email</label>
-    <input id="email" type="email" class="form-control" placeholder="E.g. example@example.com" />
+    <input [formField]="form.email" id="email" type="email" class="form-control" placeholder="E.g. example@example.com" />
   </div>
   <div class="form-field">
     <label for="attendee-count">Attendee Count</label>
-    <input id="attendee-count" type="number" class="form-control" />
+    <input [formField]="form.attendeeCount" id="attendee-count" type="number" class="form-control" />
   </div>
   <section class="attendees">
     <button type="button" (click)="addAttendee()">+</button>
@@ -24,18 +24,18 @@
   </section>
   <div class="form-field business-toggle inline auto-height reversed">
     <label for="business-purchase">Business Purchase</label>
-    <input id="business-purchase" type="checkbox" class="form-control" />
+    <input [formField]="form.businessPurchase" id="business-purchase" type="checkbox" class="form-control" />
   </div>
   <fieldset>
     <legend>Company Information</legend>
     <div class="form-field">
       <label for="company-name">Company Name</label>
-      <input id="company-name" type="text" class="form-control" placeholder="E.g. Apple Inc." />
+      <input [formField]="form.companyName" id="company-name" type="text" class="form-control" placeholder="E.g. Apple Inc." />
     </div>
     <div class="form-field-group">
       <div class="form-field">
         <label for="country">Country</label>
-        <select id="country" class="form-control">
+        <select [formField]="form.country" id="country" class="form-control">
           <option value="">Select country</option>
           <option value="DE">Germany</option>
           <option value="AT">Austria</option>
@@ -47,7 +47,7 @@
       </div>
       <div class="form-field">
         <label for="tax-id">Tax / VAT ID</label>
-        <input id="tax-id" type="text" class="form-control" placeholder="E.g. DE123456789" />
+        <input [formField]="form.taxId" id="tax-id" type="text" class="form-control" placeholder="E.g. DE123456789" />
       </div>
     </div>
   </fieldset>
