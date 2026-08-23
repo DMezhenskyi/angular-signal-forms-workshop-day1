@@ -30,10 +30,10 @@ export class OrderForm {
 
   protected readonly form = form(
     this.#model, (path) => {
-      required(path.firstName, { message: `This field is required`});
-      required(path.lastName, { message: `This field is required`});
-      required(path.email, { message: `This field is required`});
-      email(path.email, { message: `Please enter a valid email address` });
+      required(path.customer.firstName, { message: `This field is required`});
+      required(path.customer.lastName, { message: `This field is required`});
+      required(path.customer.email, { message: `This field is required`});
+      email(path.customer.email, { message: `Please enter a valid email address` });
       required(path.attendeeCount, { message: `This field is required` });
       min(path.attendeeCount, 1, { message: (ctx) => `Minimum ${ctx.state.min?.()} attendee` });
       max(path.attendeeCount, 10, {

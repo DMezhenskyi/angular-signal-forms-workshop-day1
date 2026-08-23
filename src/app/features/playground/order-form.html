@@ -1,27 +1,27 @@
 <form class="checkout-form" novalidate (submit)="$event.preventDefault()">
   <div class="form-field">
     <label for="first-name">First Name</label>
-    <input [formField]="form.firstName" id="first-name" type="text" class="form-control" placeholder="E.g. Albert" />
-    @if (form.firstName().touched()) {
-      @for (error of form.firstName().errors(); track error.kind) {
+    <input [formField]="form.customer.firstName" id="first-name" type="text" class="form-control" placeholder="E.g. Albert" />
+    @if (form.customer.firstName().touched()) {
+      @for (error of form.customer.firstName().errors(); track error.kind) {
         <span class="error-message">{{ error.message }}</span>
       }
     }
   </div>
   <div class="form-field">
     <label for="last-name">Last Name</label>
-    <input [formField]="form.lastName" id="last-name" type="text" class="form-control" placeholder="E.g. Einstein" />
-    @if (form.lastName().touched()) {
-      @for (error of form.lastName().errors(); track error.kind) {
+    <input [formField]="form.customer.lastName" id="last-name" type="text" class="form-control" placeholder="E.g. Einstein" />
+    @if (form.customer.lastName().touched()) {
+      @for (error of form.customer.lastName().errors(); track error.kind) {
         <span class="error-message">{{ error.message }}</span>
       }
     }
   </div>
   <div class="form-field">
     <label for="email">Email</label>
-    <input [formField]="form.email" id="email" type="email" class="form-control" placeholder="E.g. example@example.com" />
-    @if (form.email().touched()) {
-      @for (error of form.email().errors(); track error.kind) {
+    <input [formField]="form.customer.email" id="email" type="email" class="form-control" placeholder="E.g. example@example.com" />
+    @if (form.customer.email().touched()) {
+      @for (error of form.customer.email().errors(); track error.kind) {
         <span class="error-message">{{ error.message }}</span>
       }
     }
