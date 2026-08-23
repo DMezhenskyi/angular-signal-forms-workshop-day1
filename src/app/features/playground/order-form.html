@@ -1,123 +1,42 @@
 <form class="checkout-form" novalidate (submit)="$event.preventDefault()">
-  <!--
-    TODO: Task 5: Red means wrong (~3 min)
-
-    Problem: the error text from Task 3 helps, but in a long form the broken
-    field itself does not stand out. A red border draws the eye directly to
-    the field that needs a fix.
-
-    Your job (the `invalid` CSS class is already styled for you):
-      - add the `invalid` class to every validated control: First Name,
-        Last Name, Email and Attendee Count
-      - the red border must appear ONLY on fields the user has already
-        touched — after a page load, no field is red
-
-    NOTE: Are you thinking about the CSS `:invalid` pseudo-class? Try it —
-    every required field turns red directly after the page loads (a "red
-    wall"). The [formField] directive syncs `required` to the native input,
-    and the browser applies its native rules immediately — it knows nothing
-    about touched. In Labs 4-5 (custom & async validators) the gap between
-    native rules and your schema gets even bigger.
-
-    Check: after a page reload, no field is red. Click into First Name, then
-    click somewhere else → red border, next to the error text from Task 3.
-    Type a name → the red border disappears.
-
-    Finished? Look at your solution: you repeat the same code four times —
-    and it is the same condition your error blocks from Task 3 use. Can you
-    find a way to avoid this repetition? We will discuss it during the
-    review.
-
-    Next: main flow complete! Optional stretch: Task 6* → order-form.ts
-
-    References:
-      - https://angular.dev/guide/forms/signals/field-state-management#accessing-field-state
-  -->
   <div class="form-field">
     <label for="first-name">First Name</label>
     <input [formField]="form.firstName" id="first-name" type="text" class="form-control" placeholder="E.g. Albert" />
+    @if (form.firstName().touched()) {
+      @for (error of form.firstName().errors(); track error.kind) {
+        <span class="error-message">{{ error.message }}</span>
+      }
+    }
   </div>
   <div class="form-field">
     <label for="last-name">Last Name</label>
     <input [formField]="form.lastName" id="last-name" type="text" class="form-control" placeholder="E.g. Einstein" />
+    @if (form.lastName().touched()) {
+      @for (error of form.lastName().errors(); track error.kind) {
+        <span class="error-message">{{ error.message }}</span>
+      }
+    }
   </div>
   <div class="form-field">
     <label for="email">Email</label>
     <input [formField]="form.email" id="email" type="email" class="form-control" placeholder="E.g. example@example.com" />
-    <!--
-      TODO: Task 3: Show errors to the user (~7 min)
-
-      Problem: our users do not have a Form Inspector. A field can be
-      invalid, and the UI shows nothing. Every field that has a validator
-      must show its errors — otherwise the user only sees a disabled
-      Submit button and never learns why.
-
-      Your job:
-        - uncomment the prepared HTML block below and fill in the blanks (✏️)
-        - errors must appear only AFTER the user has touched the field,
-          not directly after the page loads
-        - then repeat the same pattern for First Name, Last Name and
-          Attendee Count (no scaffold this time — write these blocks
-          yourself, under each input)
-
-      TIP (read only if stuck): call a field to get its state signals:
-      `form.email().touched()`, `form.email().invalid()` and
-      `form.email().errors()`. The `error-message` CSS class is already
-      styled for you.
-
-      NOTE: built-in validators have no message text by default — `message`
-      is undefined. That is why the scaffold falls back to `error.kind`
-      (e.g. "required"). Give a validator a `message` in the schema (as shown
-      in the demo) and your friendly text appears here instead.
-
-      Check: after a page reload, no error is shown. Click into Email, then
-      click somewhere else → the text "required" appears. Type "not-an-email"
-      → the text changes to "email". Now leave First Name, Last Name and
-      Attendee Count empty and tab through them — each field shows its own
-      "required" error.
-
-      Next: Task 4, in the attendees section below.
-
-      References:
-        - https://angular.dev/guide/forms/signals/field-state-management#accessing-field-state
-        - https://angular.dev/guide/forms/signals/validation#validation-errors
-    -->
-    <!-- uncomment this block and replace every ✏️ with your code:
-    @if (✏️ the email field is touched AND invalid) {
-      @for (error of ✏️ the email field's errors; track error.kind) {
-        <span class="error-message">{{ error.message ?? error.kind }}</span>
+    @if (form.email().touched()) {
+      @for (error of form.email().errors(); track error.kind) {
+        <span class="error-message">{{ error.message }}</span>
       }
     }
-    -->
   </div>
   <div class="form-field">
     <label for="attendee-count">Attendee Count</label>
     <input [formField]="form.attendeeCount" id="attendee-count" type="number" class="form-control" />
+    @if (form.attendeeCount().touched()) {
+      @for (error of form.attendeeCount().errors(); track error.kind) {
+        <span class="error-message">{{ error.message }}</span>
+      }
+    }
   </div>
   <section class="attendees">
-    <!--
-      TODO: Task 4: Field state controls the buttons (~3 min)
-
-      Problem: you can press "+" while the attendee count is invalid. You can
-      also press Submit while the whole form is invalid.
-
-      Your job:
-        - disable the "+" (add attendee) button below while `attendeeCount` is
-          invalid (the button gets its real function in Lab 3)
-        - disable the Submit button at the bottom while the WHOLE form is invalid
-
-      TIP (read only if stuck): a single field has state (`form.attendeeCount()`).
-      The form root has state too (`form()`).
-
-      Check: after a page reload, both buttons are disabled. Enter an attendee
-      count of 3 → "+" becomes enabled, Submit stays disabled.
-
-      Next: Task 5, at the top of this file.
-
-      References:
-        - https://angular.dev/guide/forms/signals/field-state-management#accessing-field-state
-    -->
-    <button type="button" (click)="addAttendee()">+</button>
+    <button type="button" (click)="addAttendee()" [disabled]="form.attendeeCount().invalid()">+</button>
 
     <div class="attendees-container">
       <div class="no-data">No attendees yet...</div>
@@ -149,16 +68,14 @@
       <div class="form-field">
         <label for="tax-id">Tax / VAT ID</label>
         <input [formField]="form.taxId" id="tax-id" type="text" class="form-control" placeholder="E.g. DE123456789" />
-        <!-- Task 6* — uncomment this block and replace every ✏️ with your code:
-        @for (reason of ✏️ the taxId field's disabled reasons; track reason) {
+        @for (reason of form.taxId().disabledReasons(); track reason) {
           <span class="info-message">{{ reason.message }}</span>
         }
-        -->
       </div>
     </div>
   </fieldset>
 
   <section class="actions">
-    <button class="submit-button" type="submit">{{ buttonText() }}</button>
+    <button class="submit-button" type="submit" [disabled]="!form().valid()">{{ buttonText() }}</button>
   </section>
 </form>
