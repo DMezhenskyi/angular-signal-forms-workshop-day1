@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, linkedSignal, output } from '@angular/core';
-import { disabled, email, form, FormField, max, min, required, provideSignalFormsConfig, applyEach, maxLength } from '@angular/forms/signals';
+import { disabled, email, form, FormField, max, min, required, provideSignalFormsConfig, applyEach, maxLength, hidden } from '@angular/forms/signals';
 import { inspectFormState } from '@features/form-inspector/form-connector';
 
 import { INITIAL_ORDER_VALUES, Order } from './order';
@@ -40,7 +40,13 @@ export class OrderForm {
         message: ({ value, state }) => `${value()} attendees? We only have ${state.max?.()} seats`,
       });
       disabled(path.company.taxId, {
-        when: 'Tax/VAT ID verification is not available yet',
+        when: ({ valueOf }) => {
+          const country = valueOf(path.company.country);
+          return country === 'OTHER' ? `B2B purchase isn't available for other countries` : false;
+        }
+      });
+      hidden(path.company.taxId, {
+        when: ({ valueOf }) => valueOf(path.company.country) === '',
       });
       applyEach(path.attendees.list, (attendeePath) => {
         required(attendeePath.email, { message: `Attendee email is required` });
@@ -52,7 +58,13 @@ export class OrderForm {
         {
           message: ({ state }) => `You can only add ${state.maxLength?.()} attendees`,
         }
-      )
+      ),
+      required(path.company.name,
+        {
+          when: ({ valueOf }) => valueOf(path.businessPurchase),
+          message: `This field is required`
+        }
+      );
     }
   );
 
