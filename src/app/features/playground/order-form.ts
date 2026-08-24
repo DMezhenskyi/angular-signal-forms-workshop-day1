@@ -65,6 +65,47 @@ export class OrderForm {
           message: `This field is required`
         }
       );
+
+      /*
+        TODO: Task 1: Hide the company section (~4 min)
+
+        Problem: the Company Information block is always visible, even when the
+        order is not a business purchase.
+
+        Your job:
+          - hide the whole `company` group when `businessPurchase` is off
+          - in `order-form.html`, render the company `<fieldset>` only while the
+            group is not hidden
+
+        Check: uncheck "Business Purchase" -> the block is gone and the form is
+        VALID. Check it again -> the block is back and the form is INVALID.
+
+        References:
+          - https://angular.dev/guide/forms/signals/form-logic#configuring-hidden-state-on-fields
+          - https://angular.dev/guide/forms/signals/field-state-management#availability-state
+      */
+
+      /*
+        TODO: Task 2: Validate the Tax ID format (~7 min)
+
+        Problem: the Tax ID field accepts anything, even `abc`.
+
+        Your job:
+          - validate `company.taxId` with the pattern of the selected country
+          - the patterns are in `TAX_ID_RULES` (order.ts); AT, DE and CH use the
+            `EU` rule
+          - countries without a rule ("Other") are not validated
+          - message: `Simply wrong tax id format`
+
+        Check: pick Germany and type `123` -> the error is shown. Type
+        `DE123456789` -> the error is gone. Pick "Other" -> `123` is accepted.
+
+        Next: done - this was the last task of Lab 4. 🎉
+
+        References:
+          - https://angular.dev/guide/forms/signals/validation#pattern
+          - https://angular.dev/guide/forms/signals/validation#conditional-validation
+      */
     }
   );
 
