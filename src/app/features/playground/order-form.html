@@ -39,7 +39,13 @@
     <button type="button" (click)="addAttendee()" [disabled]="form.attendees.count().invalid()">+</button>
 
     <div class="attendees-container">
-      <div class="no-data">No attendees yet...</div>
+      @for (attendee of form.attendees.list; track attendee) {
+        <div class="attendee-row">
+          {{ attendee.email().value() }}
+        </div>
+      } @empty {
+        <div class="no-data">No attendees yet...</div> 
+      }
     </div>
   </section>
   <div class="form-field business-toggle inline auto-height reversed">

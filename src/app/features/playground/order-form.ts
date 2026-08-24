@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, linkedSignal, output } from '@angular/core';
-import { disabled, email, form, FormField, max, min, required, provideSignalFormsConfig } from '@angular/forms/signals';
+import { disabled, email, form, FormField, max, min, required, provideSignalFormsConfig, applyEach } from '@angular/forms/signals';
 import { inspectFormState } from '@features/form-inspector/form-connector';
 
 import { INITIAL_ORDER_VALUES, Order } from './order';
@@ -42,6 +42,9 @@ export class OrderForm {
       disabled(path.company.taxId, {
         when: 'Tax/VAT ID verification is not available yet',
       });
+      applyEach(path.attendees.list, (attendeePath) => {
+        required(attendeePath.email, { message: `Attendee email is required` });
+      })
     }
   );
 
@@ -53,6 +56,9 @@ export class OrderForm {
 
   // Stopgap: both stay empty until Lab 3 (array fields).
   protected addAttendee() {
+    this.form.attendees.list().value.update(
+      (list) => [...list, { email: '', level: 'junior' }]
+    );
   }
 
   protected removeAttendee(index: number) {
