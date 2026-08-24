@@ -51,6 +51,7 @@ export class OrderForm {
     inspectFormState(this.form);
   }
 
+  // Stopgap: both stay empty until Lab 3 (array fields).
   protected addAttendee() {
   }
 
