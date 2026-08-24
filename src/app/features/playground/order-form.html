@@ -28,15 +28,15 @@
   </div>
   <div class="form-field">
     <label for="attendee-count">Attendee Count</label>
-    <input [formField]="form.attendeeCount" id="attendee-count" type="number" class="form-control" />
-    @if (form.attendeeCount().touched()) {
-      @for (error of form.attendeeCount().errors(); track error.kind) {
+    <input [formField]="form.attendees.count" id="attendee-count" type="number" class="form-control" />
+    @if (form.attendees.count().touched()) {
+      @for (error of form.attendees.count().errors(); track error.kind) {
         <span class="error-message">{{ error.message }}</span>
       }
     }
   </div>
   <section class="attendees">
-    <button type="button" (click)="addAttendee()" [disabled]="form.attendeeCount().invalid()">+</button>
+    <button type="button" (click)="addAttendee()" [disabled]="form.attendees.count().invalid()">+</button>
 
     <div class="attendees-container">
       <div class="no-data">No attendees yet...</div>
@@ -50,12 +50,12 @@
     <legend>Company Information</legend>
     <div class="form-field">
       <label for="company-name">Company Name</label>
-      <input [formField]="form.companyName" id="company-name" type="text" class="form-control" placeholder="E.g. Apple Inc." />
+      <input [formField]="form.company.name" id="company-name" type="text" class="form-control" placeholder="E.g. Apple Inc." />
     </div>
     <div class="form-field-group">
       <div class="form-field">
         <label for="country">Country</label>
-        <select [formField]="form.country" id="country" class="form-control">
+        <select [formField]="form.company.country" id="country" class="form-control">
           <option value="">Select country</option>
           <option value="DE">Germany</option>
           <option value="AT">Austria</option>
@@ -67,8 +67,8 @@
       </div>
       <div class="form-field">
         <label for="tax-id">Tax / VAT ID</label>
-        <input [formField]="form.taxId" id="tax-id" type="text" class="form-control" placeholder="E.g. DE123456789" />
-        @for (reason of form.taxId().disabledReasons(); track reason) {
+        <input [formField]="form.company.taxId" id="tax-id" type="text" class="form-control" placeholder="E.g. DE123456789" />
+        @for (reason of form.company.taxId().disabledReasons(); track reason) {
           <span class="info-message">{{ reason.message }}</span>
         }
       </div>

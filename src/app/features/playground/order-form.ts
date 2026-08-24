@@ -34,12 +34,12 @@ export class OrderForm {
       required(path.customer.lastName, { message: `This field is required`});
       required(path.customer.email, { message: `This field is required`});
       email(path.customer.email, { message: `Please enter a valid email address` });
-      required(path.attendeeCount, { message: `This field is required` });
-      min(path.attendeeCount, 1, { message: (ctx) => `Minimum ${ctx.state.min?.()} attendee` });
-      max(path.attendeeCount, 10, {
+      required(path.attendees.count, { message: `This field is required` });
+      min(path.attendees.count, 1, { message: (ctx) => `Minimum ${ctx.state.min?.()} attendee` });
+      max(path.attendees.count, 10, {
         message: ({ value, state }) => `${value()} attendees? We only have ${state.max?.()} seats`,
       });
-      disabled(path.taxId, {
+      disabled(path.company.taxId, {
         when: 'Tax/VAT ID verification is not available yet',
       });
     }
