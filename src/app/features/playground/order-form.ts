@@ -43,8 +43,40 @@ export class OrderForm {
         when: 'Tax/VAT ID verification is not available yet',
       });
       applyEach(path.attendees.list, (attendeePath) => {
+        /*
+          TODO: Task 3: Validate every attendee email (~1 min)
+
+          Problem: `abc` is accepted as an attendee email, and nothing is shown
+          in the row.
+
+          Your job:
+            - add the `email` validator for the attendee email, with a message
+            - make sure that the message about the invalid email is shown
+
+          References:
+            - https://angular.dev/guide/forms/signals/schemas#array-items-with-applyeach
+            - https://angular.dev/guide/forms/signals/validation#validation-of-array-items
+        */
         required(attendeePath.email, { message: `Attendee email is required` });
       })
+      /*
+        TODO: Task 5*: More attendees than seats (stretch)
+
+        Problem: you book 2 seats, then add 5 attendee rows. Nothing complains.
+
+        Your job:
+          - add an error message that highlights the limit
+
+        TIP: Explore the `maxLength` validator capabilities to achieve the goal.
+
+        Check: set the count to 2 and add 3 rows -> `attendees.list` is INVALID
+        in the Form Inspector. Raise the count to 3 -> it is VALID again.
+
+        This was the last task — you are done! 🎉
+
+        References:
+          - https://angular.dev/guide/forms/signals/validation#minlength-and-maxlength
+      */
     }
   );
 
@@ -54,7 +86,6 @@ export class OrderForm {
     inspectFormState(this.form);
   }
 
-  // Stopgap: both stay empty until Lab 3 (array fields).
   protected addAttendee() {
     this.form.attendees.list().value.update(
       (list) => [...list, { email: '', level: 'junior' }]
@@ -62,5 +93,17 @@ export class OrderForm {
   }
 
   protected removeAttendee(index: number) {
+    /*
+      TODO: Task 4: Remove an attendee row (~3 min)
+
+      Problem: right now there is no way to remove an attendee row.
+
+      Your job:
+        - remove the item at `index` from the list, the same way `addAttendee()`
+          above adds one
+
+      References:
+        - https://angular.dev/guide/forms/signals/models#update-a-single-field-directly-with-set-or-update
+    */
   }
 }

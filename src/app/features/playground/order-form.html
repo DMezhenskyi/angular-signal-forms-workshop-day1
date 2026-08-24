@@ -41,12 +41,49 @@
     <div class="attendees-container">
       @for (attendee of form.attendees.list; track attendee) {
         <div class="attendee-row">
-          {{ attendee.email().value() }}
+          <!--
+            TODO: Task 1: Bind the attendee row controls (~3 min)
+
+            Problem: a row shows a level select and an email input, but they are
+            not connected to the form. Typing changes nothing.
+
+            Your job:
+              - bind the select below to the attendee's `level` field
+              - bind the input below to the attendee's `email` field
+
+            References:
+              - https://angular.dev/guide/forms/signals/models#working-with-arrays
+          -->
+          <div class="form-field auto-width auto-height">
+            <select>
+              <option value="junior">Junior</option>
+              <option value="middle">Middle</option>
+              <option value="senior">Senior</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <input placeholder="Attendee's Email" type="text" class="form-control" />
+            <!--
+              TODO: Task 2: Show attendee email errors (~1 min)
+
+              Problem: The error messages for the attendee email are not shown.
+
+              Your job:
+                - display the attendee email error messages
+
+              TIP: Use the same touched-gated pattern and HTML structure as we already have
+          -->
+          </div>
+          <button (click)="removeAttendee($index)" type="button" class="delete">-</button>
         </div>
       } @empty {
         <div class="no-data">No attendees yet...</div> 
       }
     </div>
+    <!--
+    TODO TASK 5* HINT
+              Error message for this task should be displayed here.
+    -->
   </section>
   <div class="form-field business-toggle inline auto-height reversed">
     <label for="business-purchase">Business Purchase</label>
