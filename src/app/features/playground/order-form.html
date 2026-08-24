@@ -70,47 +70,48 @@
     <label for="business-purchase">Business Purchase</label>
     <input [formField]="form.businessPurchase" id="business-purchase" type="checkbox" class="form-control" />
   </div>
-  <fieldset>
-    <legend>Company Information</legend>
-    <div class="form-field">
-      <label for="company-name">Company Name</label>
-      <input [formField]="form.company.name" id="company-name" type="text" class="form-control" placeholder="E.g. Apple Inc." />
-      @if (form.company.name().touched()) {
-        @for (error of form.company.name().errors(); track error.kind) {
-          <span class="error-message">{{ error.message }}</span>
-        }
-      }
-      
-    </div>
-    <div class="form-field-group">
+  @if (!form.company().hidden()) {
+    <fieldset>
+      <legend>Company Information</legend>
       <div class="form-field">
-        <label for="country">Country</label>
-        <select [formField]="form.company.country" id="country" class="form-control">
-          <option value="">Select country</option>
-          <option value="DE">Germany</option>
-          <option value="AT">Austria</option>
-          <option value="CH">Switzerland</option>
-          <option value="CA">Canada</option>
-          <option value="US">United States</option>
-          <option value="OTHER">Other</option>
-        </select>
+        <label for="company-name">Company Name</label>
+        <input [formField]="form.company.name" id="company-name" type="text" class="form-control" placeholder="E.g. Apple Inc." />
+        @if (form.company.name().touched()) {
+          @for (error of form.company.name().errors(); track error.kind) {
+            <span class="error-message">{{ error.message }}</span>
+          }
+        }
       </div>
-      @if (!form.company.taxId().hidden()) {
+      <div class="form-field-group">
         <div class="form-field">
-          <label for="tax-id">Tax / VAT ID</label>
-          <input [formField]="form.company.taxId" id="tax-id" type="text" class="form-control" placeholder="E.g. DE123456789" />
-          @if (form.company.taxId().touched()) {
-            @for (error of form.company.taxId().errors(); track error.kind) {
-              <span class="error-message">{{ error.message }}</span>
-            }
-          }
-          @for (reason of form.company.taxId().disabledReasons(); track reason) {
-            <span class="info-message">{{ reason.message }}</span>
-          }
+          <label for="country">Country</label>
+          <select [formField]="form.company.country" id="country" class="form-control">
+            <option value="">Select country</option>
+            <option value="DE">Germany</option>
+            <option value="AT">Austria</option>
+            <option value="CH">Switzerland</option>
+            <option value="CA">Canada</option>
+            <option value="US">United States</option>
+            <option value="OTHER">Other</option>
+          </select>
         </div>
-      }
-    </div>
-  </fieldset>
+        @if (!form.company.taxId().hidden()) {
+          <div class="form-field">
+            <label for="tax-id">Tax / VAT ID</label>
+            <input [formField]="form.company.taxId" id="tax-id" type="text" class="form-control" placeholder="E.g. DE123456789" />
+            @if (form.company.taxId().touched()) {
+              @for (error of form.company.taxId().errors(); track error.kind) {
+                <span class="error-message">{{ error.message }}</span>
+              }
+            }
+            @for (reason of form.company.taxId().disabledReasons(); track reason) {
+              <span class="info-message">{{ reason.message }}</span>
+            }
+          </div>
+        }
+      </div>
+    </fieldset>
+  }
 
   <section class="actions">
     <button class="submit-button" type="submit" [disabled]="!form().valid()">{{ buttonText() }}</button>
