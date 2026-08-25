@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, linkedSignal, output } from '@angular/core';
-import { disabled, email, form, FormField, max, min, required, provideSignalFormsConfig, applyEach, maxLength, hidden, pattern } from '@angular/forms/signals';
+import { disabled, email, form, FormField, max, min, required, provideSignalFormsConfig, applyEach, maxLength, hidden, pattern, validate, validateTree } from '@angular/forms/signals';
 import { inspectFormState } from '@features/form-inspector/form-connector';
 
 import { INITIAL_ORDER_VALUES, Order, TAX_ID_RULES } from './order';
@@ -74,6 +74,21 @@ export class OrderForm {
         return TAX_ID_RULES[TAX_ID_KEY]?.pattern;
       }, {
         message: `Doesn't match the format`,
+      }),
+      validate(path.company.taxId, (ctx) => {
+        // custom logic...
+        return {
+          kind: 'vat-starts-with',
+          message: `VAT should start with country ISO`,
+        }
+      }),
+      validateTree(path.attendees.list, (ctx) => {
+        // custom logic...
+        return {
+          kind: 'duplicated-attendee',
+          message: `This attendee is already added`,
+          fieldTree: ctx.fieldTree[0]?.email,
+        }
       })
     }
   );
