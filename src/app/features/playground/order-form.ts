@@ -76,65 +76,49 @@ export class OrderForm {
         message: `Doesn't match the format`,
       }),
       validate(path.company.taxId, (ctx) => {
-        /*
-          TODO: Task 1: Reject a VAT ID from another country (~8 min)
+        const countryPrefix = ctx.valueOf(path.company.country);
 
-          Problem: In EU, the VAT ID should start with the country ISO code e.g AT, DE, etc.
-                   Right now, DE123456789 is valid for Austria, which is wrong.
-                   E.g. For Austria, a valid VAT ID should ALWAYS start with AT.
-
-          Your job:
-            - the rule is only for AT, DE and CH (the same countries as the Tax
-              ID pattern above)
-            - for them, return the error only when the VAT ID does not start
-              with the selected country code
-            - return nothing in every other case, and when the field is empty
-
-          Check: turn "Business Purchase" on, fill the company name, pick
-          Germany. Type `DE123456789` -> Form Inspector shows `company` VALID.
-          Change it to `ATU12345678` -> `company` INVALID.
-
-          References:
-            - https://angular.dev/guide/forms/signals/validation#using-validate
-            - https://angular.dev/guide/forms/signals/cross-field-logic#understanding-the-field-context
-        */
+        // Not an EU/VAT country, no need to validate
+        if (!['AT', 'DE', 'CH'].includes(countryPrefix)) {
+          return;
+        }
+        // Empty value is the job of required(), not of this validator
+        if (!ctx.value()) {
+          return;
+        }
+        // VAT starts with a proper country ISO code -> exit validation with success
+        if (ctx.value().toUpperCase().startsWith(countryPrefix)) {
+          return;
+        }
+        
         return {
           kind: 'vat-starts-with',
-          message: `VAT should start with country ISO`,
+          message: `VAT should start with country ISO code ${countryPrefix}`,
         }
       }),
       validateTree(path.attendees.list, (ctx) => {
-        /*
-          TODO: Task 2: Catch duplicated attendee emails (~10 min)
-
-          Problem: before, user could add the attendee with the same email multiple times.
-                   This should not be allowed.
-
-          Your job:
-            - find the duplicated rows with `findDuplicateEmails()` (bottom of
-              this file) - it returns their indexes
-            - if the array is empty, it means the field tree is valid
-            - otherwise, iterate the array with duplicated email indexes and map the array of error objects. 
-              each error object should have a reference to the duplicated fieldTree
-            - return the array of error objects, and make sure that it works
-            - add one more error to the array with kind `duplicates-in-list`,
-              message `The list contains duplicated emails` and attach it to attendees list fieldTree
-
-          Check: add two attendees with the same email -> the second row shows
-          "This attendee is already added" and the list shows "The list contains duplicated emails". 
-          Change one email -> both errors are gone.
-
-          done - this was the last task of Lab 5. 🎉
-
-          References:
-            - https://angular.dev/guide/forms/signals/cross-field-logic#using-validatetree
-            - https://angular.dev/guide/forms/signals/validation#validation-errors
-        */
-        return {
-          kind: 'duplicated-attendee',
-          message: `This attendee is already added`,
-          fieldTree: ctx.fieldTree[0]?.email,
+        const duplicatedEmailIndexes = findDuplicateEmails(ctx.value());
+        
+        // No duplicates found, exit validation with success
+        if (duplicatedEmailIndexes.length === 0) {
+          return;
         }
+
+        const duplicatedEmailErrors = duplicatedEmailIndexes
+          .map((index) => ({
+            kind: 'duplicated-attendee',
+            message: `This attendee is already added`,
+            fieldTree: ctx.fieldTree[index]?.email,
+        }));
+        
+        return [
+          ...duplicatedEmailErrors,
+          {
+            kind: 'duplicates-in-list',
+            message: `The list contains duplicated emails`,
+            fieldTree: ctx.fieldTree,
+          }
+        ];
       })
     }
   );
