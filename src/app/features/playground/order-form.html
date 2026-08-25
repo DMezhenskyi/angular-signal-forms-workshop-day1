@@ -110,21 +110,9 @@
             @for (reason of form.company.taxId().disabledReasons(); track reason) {
               <span class="info-message">{{ reason.message }}</span>
             }
-            <!--
-              TODO: Task 2: Show that the check is running (~3 min)
-
-              Problem: while the server checks the Tax ID, the UI shows nothing.
-
-              Your job:
-                - Show an info message under the Tax ID field while the async
-                  validation is in flight.
-
-              Next: Task 3 in `order-form.ts`.
-
-              References:
-                - https://angular.dev/guide/forms/signals/async-operations#understanding-pending-state
-            -->
-
+            @if (form.company.taxId().pending()) {
+              <span class="info-message">Checking the TAX ID...</span>
+            }
           </div>
         }
       </div>
