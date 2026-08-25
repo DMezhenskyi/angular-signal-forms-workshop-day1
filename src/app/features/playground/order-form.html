@@ -1,4 +1,4 @@
-<form class="checkout-form" novalidate (submit)="$event.preventDefault()">
+<form class="checkout-form" [formRoot]="form">
   <div class="form-field">
     <label for="first-name">First Name</label>
     <input [formField]="form.customer.firstName" id="first-name" type="text" class="form-control" placeholder="E.g. Albert" />
@@ -120,6 +120,6 @@
   }
 
   <section class="actions">
-    <button class="submit-button" type="submit" [disabled]="!form().valid()">{{ buttonText() }}</button>
+    <button class="submit-button" type="submit">{{ buttonText() }}</button>
   </section>
 </form>

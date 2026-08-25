@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, linkedSignal, output, resource, Signal } from '@angular/core';
-import { disabled, email, form, FormField, max, min, required, provideSignalFormsConfig, applyEach, maxLength, hidden, pattern, validate, validateTree, validateHttp, validateAsync, debounce } from '@angular/forms/signals';
+import { disabled, email, form, FormField, max, min, required, provideSignalFormsConfig, applyEach, maxLength, hidden, pattern, validate, validateTree, validateHttp, validateAsync, debounce, FormRoot } from '@angular/forms/signals';
 import { inspectFormState } from '@features/form-inspector/form-connector';
 
 import { Attendee, EmailCheckResult, INITIAL_ORDER_VALUES, Order, TAX_ID_RULES, VatCheckResult } from './order';
@@ -11,7 +11,7 @@ import { HttpContext } from '@angular/common/http';
   selector: 'df-order-form',
   styleUrls: ['./order-form.scss', './form-core.scss'],
   templateUrl: './order-form.html',
-  imports: [FormField],
+  imports: [FormField, FormRoot],
   providers: [
     provideSignalFormsConfig({
       classes: {
@@ -125,7 +125,7 @@ export class OrderForm {
       validateHttp<string, EmailCheckResult>(path.customer.email, {
         request: (ctx) => ({
           url: `/user/email/check?email=${ctx.value()}`,
-          context: new HttpContext().set(EMAIL_SIMULATION_MODE, 'taken')
+          context: new HttpContext().set(EMAIL_SIMULATION_MODE, 'allowed')
         }),
         onSuccess: (result, ctx) => {
           if (!result.allowed) {
@@ -149,7 +149,7 @@ export class OrderForm {
         request: (ctx) => {
           return ({
             url: `/company/tax/verify?country=${ctx.valueOf(path.company.country)}&taxId=${ctx.value()}`,
-            context: new HttpContext().set(VAT_SIMULATION_MODE, 'invalid')
+            context: new HttpContext().set(VAT_SIMULATION_MODE, 'valid')
           })
         },
         onSuccess: (result) => {
@@ -169,6 +169,17 @@ export class OrderForm {
         },
         when: (ctx) => !!ctx.value() && ['AT', 'DE', 'CH'].includes(ctx.valueOf(path.company.country))
       })
+    }, {
+      submission: {
+        action: async (form) => {
+          const result = await this.#orderApi.save(form().value());
+          this.submitted.emit(result);
+          form().reset();
+        },
+        onInvalid: (form) => {
+
+        }
+      }
     }
   );
 
