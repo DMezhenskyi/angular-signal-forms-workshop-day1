@@ -172,17 +172,89 @@ export class OrderForm {
     }, {
       submission: {
         action: async (form) => {
-          const result = await this.#orderApi.save(form().value());
+          /*
+            TODO: Task 2: Handle a failed submission (~6 min)
+
+            Problem: the server can fail. Today the request just throws, the order is
+            never saved, and the user is not told anything.
+
+            Your job:
+              - Make the fake backend fail: pass 'server-error' as the second argument
+                of `save()`.
+              - Catch the error and return it as a form error object ({ kind, message })
+                instead of letting it throw.
+              - Emit `submitted` and reset the form only when the form is successfully submitted.
+
+            TIP: the rejected value is an `HttpErrorResponse`. Its
+            `error` property is an `ApiError` (see `@core/http/model`) with a `message`.
+            Returning nothing from the action means "success".
+
+            How to Check: click Submit on a valid form. The Form Inspector flips the root form
+            to INVALID and the console no longer logs `Order submitted:`. The message
+            itself goes on screen in Task 3.
+
+            Next: order-form.html, the top of the <form> (Task 3).
+
+            References:
+              - https://angular.dev/guide/forms/signals/form-submission#server-errors
+              - https://angular.dev/guide/forms/signals/form-submission#errors-on-the-submitted-field
+          */
+          const result = await this.#orderApi.save(form().value(), 'server-error');
           this.submitted.emit(result);
           form().reset();
         },
-        onInvalid: (form) => {
+        /*
+          TODO: Task 4: Jump to the first invalid field (~4 min)
 
-        }
+          Problem: on a long form Submit marks every field as touched, but the first
+          error can be far off screen. The page looks frozen.
+
+          Your job:
+            - Find the first error of the whole form and move the focus to the field
+              that owns it.
+
+          TIP (read only if stuck): every error carries the `fieldTree` it belongs to,
+          and a field state can focus its bound control.
+          NOTE: `onInvalid` runs instead of `action`, after all interactive fields are
+          already marked as touched.
+
+          How to Check:: reload the page, turn on "Business Purchase", scroll to the bottom and
+          click Submit. The page jumps back up and First Name gets the focus.
+
+          Next: done — last task of Lab 7 and of the workshop 🎉
+
+          References:
+            - https://angular.dev/guide/forms/signals/form-submission#handling-invalid-submissions-with-oninvalid
+            - https://angular.dev/guide/forms/signals/field-state-management#focusing-the-first-invalid-field-on-submission
+        */
+        onInvalid: (form) => {
+        },
       }
     }
   );
+  /*
+    TODO: Task 1: Show that the form is being submitted (~3 min)
 
+    Problem: after you click Submit nothing happens for a few seconds, and you can
+    keep clicking the button and send the order again.
+
+    Your job:
+      - Return "Submitting..." from `buttonText` while the form is being submitted.
+      - Disable the submit button while the form is being submitted
+        (order-form.html, the button in the `.actions` section).
+
+    TIP (read only if stuck): the root field state has its own `submitting()` signal.
+    NOTE: do not disable the button for an invalid form — Task 4 needs that click.
+
+    Check: fill the form with valid data and click Submit. The button says
+    "Submitting..." and is greyed out for 1-3 seconds.
+
+    Next: order-form.ts, inside the `submission.action` callback (Task 2).
+
+    References:
+      - https://angular.dev/guide/forms/signals/form-submission#showing-submission-state-with-submitting
+      - https://angular.dev/guide/forms/signals/form-submission#what-does-submit-do
+  */
   protected readonly buttonText = computed(() => `Submit`);
 
   constructor() {

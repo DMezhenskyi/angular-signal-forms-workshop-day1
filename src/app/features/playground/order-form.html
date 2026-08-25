@@ -1,4 +1,27 @@
 <form class="checkout-form" [formRoot]="form">
+  <!--
+    TODO: Task 3: Show the submission error (~3 min)
+
+    Problem: the server error from Task 2 sits in the form state, but the user sees
+    nothing on screen.
+
+    Your job:
+      - Uncomment the block below and replace placeholders.
+      - Show only the errors of the root form itself, not the errors of the fields.
+
+    How to Check: click Submit on a valid form. A red banner shows the server message. Then
+    change any field and the banner disappears — submission errors clear themselves.
+
+    Next: order-form.ts, the `submission.onInvalid` callback (Task 4).
+
+    References:
+      - https://angular.dev/guide/forms/signals/form-submission#errors-on-the-submitted-field
+      - https://angular.dev/guide/forms/signals/form-submission#auto-clearing-submission-errors
+      - https://angular.dev/guide/forms/signals/field-state-management#form-level-signals
+  -->
+  <!-- @for (error of __FORM_ERRORS__; track error.kind) {
+    <div class="error-banner">{{ __ERROR_MESSAGE__ }}</div>
+  } -->
   <div class="form-field">
     <label for="first-name">First Name</label>
     <input [formField]="form.customer.firstName" id="first-name" type="text" class="form-control" placeholder="E.g. Albert" />
