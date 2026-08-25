@@ -25,6 +25,9 @@
         <span class="error-message">{{ error.message }}</span>
       }
     }
+    @if (form.customer.email().pending()) {
+      <span class="info-message">Checking email availability...</span>
+    }
   </div>
   <div class="form-field">
     <label for="attendee-count">Attendee Count</label>

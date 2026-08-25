@@ -56,3 +56,7 @@ export const TAX_ID_RULES: Record<string, TaxIdRule> = {
   US: { pattern: /^\d{2}-\d{7}$/, label: 'EIN', placeholder: '12-3456789' },
   CA: { pattern: /^\d{9}(RT\d{4})?$/, label: 'Business Number', placeholder: '123456789RT0001' },
 };
+
+export type EmailCheckResult = { allowed: true; } | { allowed: boolean; reason: string };
+
+export type VatCheckResult = { valid: true; } | { valid: false; reason: string };

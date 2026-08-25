@@ -1,9 +1,11 @@
-import { Component, computed, inject, input, linkedSignal, output } from '@angular/core';
-import { disabled, email, form, FormField, max, min, required, provideSignalFormsConfig, applyEach, maxLength, hidden, pattern, validate, validateTree } from '@angular/forms/signals';
+import { Component, computed, inject, input, linkedSignal, output, resource, Signal } from '@angular/core';
+import { disabled, email, form, FormField, max, min, required, provideSignalFormsConfig, applyEach, maxLength, hidden, pattern, validate, validateTree, validateHttp, validateAsync } from '@angular/forms/signals';
 import { inspectFormState } from '@features/form-inspector/form-connector';
 
-import { Attendee, INITIAL_ORDER_VALUES, Order, TAX_ID_RULES } from './order';
+import { Attendee, EmailCheckResult, INITIAL_ORDER_VALUES, Order, TAX_ID_RULES } from './order';
 import { OrderApi } from './order-api';
+import { EMAIL_SIMULATION_MODE } from '@core/http/simulation-mode';
+import { HttpContext } from '@angular/common/http';
 
 @Component({
   selector: 'df-order-form',
@@ -119,6 +121,28 @@ export class OrderForm {
             fieldTree: ctx.fieldTree,
           }
         ];
+      }),
+      validateHttp<string, EmailCheckResult>(path.customer.email, {
+        request: (ctx) => ({
+          url: `/user/email/check?email=${ctx.value()}`,
+          context: new HttpContext().set(EMAIL_SIMULATION_MODE, 'taken')
+        }),
+        onSuccess: (result, ctx) => {
+          if (!result.allowed) {
+            return ({
+              kind: 'email-taken',
+              message: result.reason ?? `This email is already taken`,
+            });
+          }
+          return;
+        },
+        onError: () => {
+          return ({
+            kind: 'email-taken-network-error',
+            message: `Network error while checking email availability`,
+          })
+          
+        }
       })
     }
   );
