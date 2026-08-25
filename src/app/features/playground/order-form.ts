@@ -143,6 +143,81 @@ export class OrderForm {
           })
           
         }
+      }),
+      /*
+        TODO: Task 1: Verify the Tax ID on the server (~8 min)
+
+        Problem: any well-formatted Tax ID is accepted — nobody asks the registry
+        if the company really exists.
+
+        Your job:
+          - Build the request from the live field values:
+            `/company/tax/verify?country=XX&taxId=YYYY`.
+          - Put the `VAT_SIMULATION_MODE` token into the request `HttpContext` so
+            you can switch the server answer between 'valid', 'invalid' and
+            'server-error'.
+          - In `onSuccess`, return an error when the server says the ID is not valid.
+          - In `onError`, return an error when the request fails.
+
+        NOTE: the response type `VatCheckResult` is ready in `order.ts`. Import
+        `VAT_SIMULATION_MODE` from `@core/http/simulation-mode`.
+
+        Check: tick "Business Purchase", pick Germany, type `DE123456789`, click
+        outside. With mode 'invalid' the server message shows under the field;
+        with 'server-error' your network message shows.
+
+        Next: Task 2 in `order-form.html`.
+
+        References:
+          - https://angular.dev/guide/forms/signals/async-operations#http-validation-with-validatehttp
+          - https://angular.dev/guide/forms/signals/async-operations#request-function
+          - https://angular.dev/guide/forms/signals/async-operations#success-and-error-handlers
+      */
+      validateHttp(path.company.taxId, {
+        /*
+          TODO: Task 3: Stop the useless requests (~4 min)
+
+          Problem: two calls that should never happen. Pick a country and watch
+          the Network tab — a request goes out for an empty Tax ID. Pick Canada
+          and type `123456789` — a request goes out to a registry that does not
+          know Canada.
+
+          Your job:
+            - Send no request while the Tax ID field is empty.
+            - Send the request only for the countries the registry covers:
+              'AT', 'DE', 'CH'.
+
+          NOTE: the customer email field never had the empty problem. Why not? (Q&A.)
+
+          Check: Germany + empty Tax ID → no `/company/tax/verify` call. Type
+          `DE123456789` → the call appears. Switch to Canada, type `123456789`
+          → no call.
+
+          Next: Task 4 below.
+
+          References:
+            - https://angular.dev/guide/forms/signals/async-operations#skip-validation-when-appropriate
+        */
+        request: () => {},
+        onError: () => {},
+        onSuccess: () => {},
+        /*
+          TODO: Task 4: Debounce the check (~4 min)
+
+          Problem: every keystroke sends a request. Typing `DE123456789` fires a
+          call after almost every letter.
+
+          Your job:
+            - Find ways to reduce amount or frequency of requests. Think about pros and cons of each approach.
+
+          TIP explore the validateHttp options as well as different debounce field strategies.
+
+          Next: done — this is the last task of the lab.
+
+          References:
+            - https://angular.dev/guide/forms/signals/async-operations#debouncing-a-single-async-validator
+            - https://angular.dev/guide/forms/signals/form-logic#delay-input-operations-with-debounce
+        */
       })
     }
   );
